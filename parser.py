@@ -58,3 +58,9 @@ def parser(tokens):
         return None, "Erro sintático: faltou o ponto final"
 
     return instrucoes, None
+
+def validar_lexico(tokens):
+    for tipo, valor in tokens:
+        if tipo == "ERRO":
+            return f"Erro léxico: caractere inválido {valor!r}"
+    return None
